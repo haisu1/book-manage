@@ -11,13 +11,14 @@
         <result column="return_time" property="returnTime"/>
         <result column="status" property="status"/>
         <result column="book_title" property="bookTitle"/>
+        <result column="book_author" property="bookAuthor"/>
         <result column="book_isbn" property="bookIsbn"/>
         <result column="username" property="username"/>
         <result column="nickname" property="nickname"/>
     </resultMap>
 
     <select id="selectBorrowRecordsWithDetail" resultMap="BaseResultMap">
-        SELECT br.*, b.title as book_title, b.isbn as book_isbn, u.username, u.nickname
+        SELECT br.*, b.title as book_title, b.author as book_author, b.isbn as book_isbn, u.username, u.nickname
         FROM borrow_record br
         LEFT JOIN book b ON br.book_id = b.id
         LEFT JOIN sys_user u ON br.user_id = u.id
@@ -32,7 +33,7 @@
     </select>
 
     <select id="selectOverdueRecords" resultMap="BaseResultMap">
-        SELECT br.*, b.title as book_title, b.isbn as book_isbn, u.username, u.nickname
+        SELECT br.*, b.title as book_title, b.author as book_author, b.isbn as book_isbn, u.username, u.nickname
         FROM borrow_record br
         LEFT JOIN book b ON br.book_id = b.id
         LEFT JOIN sys_user u ON br.user_id = u.id

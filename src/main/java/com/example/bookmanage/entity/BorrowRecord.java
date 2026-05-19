@@ -36,6 +36,9 @@ public class BorrowRecord {
     private String bookTitle;
 
     @TableField(exist = false)
+    private String bookAuthor;
+
+    @TableField(exist = false)
     private String bookIsbn;
 
     @TableField(exist = false)

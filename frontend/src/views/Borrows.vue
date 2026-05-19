@@ -153,11 +153,11 @@ function formatDate(date) {
 function isOverdue(row) {
   if (row.status === 2) return true
   if (row.status !== 0) return false
-  return dayjs().isAfter(dayjs(row.dueDate))
+  return dayjs().isAfter(dayjs(row.dueTime))
 }
 
 function getOverdueDays(row) {
-  return dayjs().diff(dayjs(row.dueDate), 'day')
+  return dayjs().diff(dayjs(row.dueTime), 'day')
 }
 
 function handleTabChange(tab) {
@@ -179,7 +179,12 @@ async function fetchBorrows() {
       loading.value = false
       return
     }
-    borrowList.value = res.records || []
+    borrowList.value = (res.records || []).map(r => {
+      if (r.status === 0 && dayjs().isAfter(dayjs(r.dueTime))) {
+        return { ...r, status: 2 }
+      }
+      return r
+    })
     pagination.total = res.total || 0
     
     if (activeTab.value === 'my') {
