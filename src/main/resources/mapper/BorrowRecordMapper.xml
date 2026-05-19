@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.bookmanage.mapper.BorrowRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.bookmanage.entity.BorrowRecord">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="borrow_time" property="borrowTime"/>
+        <result column="due_time" property="dueTime"/>
+        <result column="return_time" property="returnTime"/>
+        <result column="status" property="status"/>
+        <result column="book_title" property="bookTitle"/>
+        <result column="book_isbn" property="bookIsbn"/>
+        <result column="username" property="username"/>
+        <result column="nickname" property="nickname"/>
+    </resultMap>
+
+    <select id="selectBorrowRecordsWithDetail" resultMap="BaseResultMap">
+        SELECT br.*, b.title as book_title, b.isbn as book_isbn, u.username, u.nickname
+        FROM borrow_record br
+        LEFT JOIN book b ON br.book_id = b.id
+        LEFT JOIN sys_user u ON br.user_id = u.id
+        WHERE 1=1
+        <if test="userId != null">
+            AND br.user_id = #{userId}
+        </if>
+        <if test="status != null">
+            AND br.status = #{status}
+        </if>
+        ORDER BY br.borrow_time DESC
+    </select>
+
+    <select id="selectOverdueRecords" resultMap="BaseResultMap">
+        SELECT br.*, b.title as book_title, b.isbn as book_isbn, u.username, u.nickname
+        FROM borrow_record br
+        LEFT JOIN book b ON br.book_id = b.id
+        LEFT JOIN sys_user u ON br.user_id = u.id
+        WHERE br.status = 0
+        AND br.due_time &lt; #{now}
+        ORDER BY br.due_time ASC
+    </select>
+
+</mapper>

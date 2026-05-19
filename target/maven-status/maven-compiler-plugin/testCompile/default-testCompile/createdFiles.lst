@@ -1,0 +1,6 @@
+com\example\bookmanage\service\BookServiceTest.class
+com\example\bookmanage\service\BorrowServiceTest.class
+com\example\bookmanage\service\UserServiceTest.class
+com\example\bookmanage\controller\BookControllerIntegrationTest.class
+com\example\bookmanage\BookManageApplicationTests.class
+com\example\bookmanage\controller\AuthControllerIntegrationTest.class
